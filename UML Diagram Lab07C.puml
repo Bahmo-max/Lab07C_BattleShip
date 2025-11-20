@@ -1,0 +1,40 @@
+@startuml
+
+class Lab07C_BattleShip {
+    +main(args: String[])
+}
+
+class BattleshipGame {
+    -board: boolean[][]
+    -hits: boolean[][]
+    -ships: List<Ship>
+    -gui: BattleshipGUI
+    +BattleshipGame()
+    +fireAt(row: int, col: int): boolean
+    +isGameOver(): boolean
+    +setGUI(gui: BattleshipGUI)
+}
+
+class BattleshipGUI {
+    -buttons: JButton[][]
+    -game: BattleshipGame
+    +BattleshipGUI(game: BattleshipGame)
+    +updateCell(row: int, col: int, hit: boolean)
+    +showWinDialog()
+    +resetBoard()
+}
+
+class Ship {
+    -size: int
+    -coordinates: List<Point>
+    +Ship(size: int, coords: List<Point>)
+}
+
+Lab07C_BattleShip --> BattleshipGame : creates
+Lab07C_BattleShip --> BattleshipGUI : creates
+
+BattleshipGame --> BattleshipGUI : association
+BattleshipGame "1" *-- "0..*" Ship : composition
+Ship "1" *-- "1..*" Point : composition
+
+@enduml
